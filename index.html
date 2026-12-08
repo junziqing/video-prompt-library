@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>提示词档案室 · 电商视频提示词库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand" aria-label="提示词档案室">
+      <span class="brand-mark" aria-hidden="true"><span class="brand-mark-inner">P</span></span>
+      <span class="brand-text">
+        <strong class="brand-title">提示词档案室</strong>
+        <span class="brand-sub">电商视频 · 团队共享库</span>
+      </span>
+    </div>
+
+    <div class="header-tools">
+      <label class="search-box" for="searchInput">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.75" cy="8.75" r="5.75" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索标题、标签或提示词正文…" autocomplete="off" spellcheck="false">
+        <kbd class="search-kbd">/</kbd>
+      </label>
+
+      <button class="icon-btn" id="themeBtn" type="button" title="切换主题" aria-label="切换主题">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      </button>
+
+      <button class="icon-btn" id="settingsBtn" type="button" title="GitHub 连接设置" aria-label="GitHub 连接设置">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.6 3.8h4.8l.5 2.1c.5.2 1 .5 1.5.9l2-.8 2.4 4.2-1.6 1.4c.1.5.1 1.1 0 1.6l1.6 1.4-2.4 4.2-2-.8c-.5.4-1 .7-1.5.9l-.5 2.1H9.6l-.5-2.1c-.5-.2-1-.5-1.5-.9l-2 .8-2.4-4.2 1.6-1.4c-.1-.5-.1-1.1 0-1.6L3.2 10.2l2.4-4.2 2 .8c.5-.4 1-.7 1.5-.9l.5-2.1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12.8" r="2.8" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+
+      <button class="btn btn-primary" id="newBtn" type="button">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>新增提示词</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Sync status strip ============ -->
+<div class="sync-strip" id="syncStrip" data-state="local" role="status" aria-live="polite">
+  <div class="sync-inner">
+    <span class="sync-dot" aria-hidden="true"></span>
+    <span class="sync-label" id="syncLabel">本地模式 · 数据只保存在这台设备</span>
+    <span class="sync-meta" id="syncMeta"></span>
+    <button class="sync-action" id="syncAction" type="button">连接 GitHub</button>
+  </div>
+</div>
+
+<!-- ============ Main layout ============ -->
+<main class="layout">
+
+  <!-- Sidebar / filters -->
+  <aside class="sidebar" id="sidebar" aria-label="筛选器">
+    <div class="sidebar-head">
+      <h2 class="sidebar-title">筛选</h2>
+      <button class="text-btn" id="clearFilters" type="button">清除</button>
+    </div>
+
+    <section class="filter-group">
+      <h3 class="filter-heading">应用平台</h3>
+      <div class="filter-list" id="filterPlatform"></div>
+    </section>
+
+    <section class="filter-group">
+      <h3 class="filter-heading">视频类型</h3>
+      <div class="filter-list" id="filterType"></div>
+    </section>
+
+    <section class="filter-group">
+      <h3 class="filter-heading">生成工具</h3>
+      <div class="filter-list" id="filterTool"></div>
+    </section>
+
+    <section class="filter-group">
+      <h3 class="filter-heading">标签</h3>
+      <div class="filter-list filter-tags" id="filterTags"></div>
+    </section>
+
+    <div class="sidebar-foot">
+      <label class="switch-row">
+        <input type="checkbox" id="favOnly">
+        <span class="switch" aria-hidden="true"></span>
+        <span>只看收藏</span>
+      </label>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <section class="content" aria-label="提示词列表">
+    <div class="content-head">
+      <div>
+        <h1 class="content-title">全部提示词 <span class="count-badge" id="countBadge">0</span></h1>
+        <p class="content-sub" id="contentSub">按更新时间排序 · 点击卡片查看完整内容</p>
+      </div>
+      <div class="sort-wrap">
+        <label for="sortSelect" class="sort-label">排序</label>
+        <select id="sortSelect" class="select">
+          <option value="updated">最近更新</option>
+          <option value="created">最新创建</option>
+          <option value="uses">使用次数</option>
+          <option value="title">标题 A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="active-filters" id="activeFilters" hidden></div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-illustration" aria-hidden="true">
+        <span class="empty-line"></span><span class="empty-line short"></span><span class="empty-line"></span>
+      </div>
+      <h2>这里还是空的</h2>
+      <p id="emptyText">还没有提示词。点右上角「新增提示词」存下第一条。</p>
+      <button class="btn btn-primary" id="emptyNewBtn" type="button">存下第一条</button>
+    </div>
+  </section>
+</main>
+
+<!-- ============ Drawer: detail / editor ============ -->
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drawer-head">
+    <div>
+      <span class="drawer-eyebrow" id="drawerEyebrow">查看提示词</span>
+      <h2 class="drawer-title" id="drawerTitle">提示词详情</h2>
+    </div>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+    <!-- Filled by JS -->
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot">
+    <!-- Filled by JS -->
+  </div>
+</aside>
+
+<!-- ============ Modal: variable fill ============ -->
+<div class="modal-overlay" id="varOverlay" hidden></div>
+<div class="modal" id="varModal" role="dialog" aria-modal="true" aria-labelledby="varModalTitle" hidden>
+  <div class="modal-head">
+    <div>
+      <span class="drawer-eyebrow">变量填充</span>
+      <h2 class="modal-title" id="varModalTitle">填入本次参数</h2>
+    </div>
+    <button class="icon-btn" id="varClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="modal-body" id="varBody"></div>
+  <div class="modal-foot">
+    <button class="btn btn-ghost" id="varCancel" type="button">取消</button>
+    <button class="btn btn-primary" id="varCopy" type="button">生成并复制</button>
+  </div>
+</div>
+
+<!-- ============ Modal: GitHub setup ============ -->
+<div class="modal-overlay" id="setupOverlay" hidden></div>
+<div class="modal modal-wide" id="setupModal" role="dialog" aria-modal="true" aria-labelledby="setupTitle" hidden>
+  <div class="modal-head">
+    <div>
+      <span class="drawer-eyebrow">团队协作</span>
+      <h2 class="modal-title" id="setupTitle">连接 GitHub 仓库</h2>
+    </div>
+    <button class="icon-btn" id="setupClose" type="button" aria-label="关闭">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+
+  <div class="modal-body setup-body">
+    <div class="setup-intro">
+      <p>连接后，团队所有人填的提示词都会自动提交到同一个仓库，换设备打开也在。配置只需一次，之后填写和本地一样快。</p>
+    </div>
+
+    <details class="setup-guide" open>
+      <summary>第一步 · 创建仓库 <span class="guide-step">01</span></summary>
+      <ol class="guide-list">
+        <li>在 GitHub 新建一个 <strong>公开仓库</strong>（Public），名字随意，比如 <code>video-prompt-library</code>。不要勾选任何初始化选项。</li>
+        <li>打开 <a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">生成访问令牌 <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li>选择 <strong>Fine-grained token</strong> → 仅授权上面那个仓库 → 权限只给 <code>Contents: Read and write</code> → 生成并复制。</li>
+        <li>在仓库 <code>Settings → Pages → Build and deployment</code> 选择 <strong>Deploy from a branch</strong>，分支选 <code>main</code>，目录 <code>/ (root)</code>，保存。</li>
+      </ol>
+    </details>
+
+    <div class="setup-fields">
+      <label class="field">
+        <span class="field-label">仓库所有者 <em>owner</em></span>
+        <input class="input" id="cfgOwner" type="text" placeholder="你的 GitHub 用户名" autocomplete="off" spellcheck="false">
+        <span class="field-hint">github.com/ <b>用户名</b> / 仓库名</span>
+      </label>
+      <label class="field">
+        <span class="field-label">仓库名 <em>repo</em></span>
+        <input class="input" id="cfgRepo" type="text" placeholder="video-prompt-library" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="field-label">分支 <em>branch</em></span>
+        <input class="input" id="cfgBranch" type="text" value="main" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field field-full">
+        <span class="field-label">访问令牌 <em>token</em></span>
+        <input class="input" id="cfgToken" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+        <span class="field-hint">只保存在这台设备的浏览器里，不会上传到任何服务器</span>
+      </label>
+    </div>
+
+    <div class="setup-note" id="setupNote" hidden></div>
+  </div>
+
+  <div class="modal-foot">
+    <button class="btn btn-ghost" id="setupTest" type="button">测试连接</button>
+    <button class="btn btn-primary" id="setupSave" type="button">保存并同步</button>
+  </div>
+</div>
+
+<!-- ============ Toast container ============ -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
